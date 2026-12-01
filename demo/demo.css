@@ -1,0 +1,580 @@
+/* Sintonia in its own dark look (src/styles/tokens.css): ink-violet
+   surfaces, one amber accent on what is playing, the like pink only on the
+   heart. The page is the ground, so the stage has no plate: the window is a
+   step lighter than the page with a hairline, as on a dark hero. */
+
+.stn .ss-stage {
+  --stn-bg: #14121b;
+  --stn-surface: #211e2c;
+  --stn-surface-2: #2d2939;
+  --stn-hover: rgb(255 255 255 / 0.06);
+  --stn-line: rgb(255 255 255 / 0.08);
+  --stn-text: #f3f0f8;
+  --stn-text-2: #aaa3bb;
+  --stn-accent: #ffb547;
+  --stn-accent-ink: #2b1b00;
+  --stn-accent-text: #ffc670;
+  --stn-like: #ff7a96;
+  --ss-icon: #aaa3bb;
+  --ss-chrome: #1b1824;
+  --ss-line: rgb(255 255 255 / 0.08);
+  --gutter: 40px;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Figtree Variable', system-ui, sans-serif;
+}
+
+.stn .ss-stage[data-layout='compact'] {
+  /* The page pulls the stage left by 40/1040 of the column; at 358 wide that
+     is this inset, so the window still lines up with the headline */
+  --gutter: 13.3px;
+}
+
+/* Inset top and left, a real edge a gutter from the bottom (the player bar
+   carries half the story), off the right by about a seventh, where only
+   the volume slider and the window's margin live. */
+.stn-win {
+  position: absolute;
+  top: var(--gutter);
+  left: var(--gutter);
+  width: 1160px;
+  height: calc(540px - var(--gutter) * 2);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 0 0 1px rgb(255 255 255 / 0.07),
+    0 30px 80px -20px rgb(0 0 0 / 0.6);
+}
+
+.stn-win[data-layout='compact'] {
+  width: 460px;
+  height: calc(320px - var(--gutter) * 2);
+}
+
+.stn-win > .ss-window__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--stn-bg);
+  color: var(--stn-text);
+}
+
+.stn-shell {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---- Sidebar ---- */
+
+.stn-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: none;
+  width: 200px;
+  padding: 18px 12px 0;
+  border-right: 1px solid var(--stn-line);
+  color: var(--stn-text-2);
+}
+
+.stn-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 14px;
+}
+
+.stn-logo__name {
+  color: var(--stn-text);
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.stn-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stn-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 10px;
+}
+
+.stn-nav__item[data-active] {
+  background: var(--stn-surface);
+  color: var(--stn-text);
+}
+
+.stn-new {
+  display: flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  margin: 12px 4px 10px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--stn-surface-2);
+  color: var(--stn-text);
+}
+
+.stn-lists {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.stn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 10px;
+}
+
+.stn-list[data-active] {
+  background: var(--stn-hover);
+}
+
+/* ---- The playlist ---- */
+
+.stn-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 24px 28px 0;
+}
+
+.stn-win[data-layout='compact'] .stn-main {
+  padding: 16px 16px 0;
+}
+
+.stn-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  margin-bottom: 18px;
+}
+
+.stn-win[data-layout='compact'] .stn-head {
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Compact keeps the title and one action; the meta lines go */
+.stn-win[data-layout='compact'] .stn-info > .ss-bar {
+  display: none;
+}
+
+.stn-mosaic {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  /* Sized so the fourth row runs well past the player bar, never a sliver */
+  width: 124px;
+  height: 124px;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: 0 14px 30px rgb(0 0 0 / 0.35);
+}
+
+.stn-mosaic .stn-art {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.stn-win[data-layout='compact'] .stn-mosaic {
+  width: 52px;
+  height: 52px;
+  border-radius: 8px;
+}
+
+.stn-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.stn-title {
+  color: var(--stn-text);
+  font-family: 'Bricolage Grotesque Variable', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.stn-win[data-layout='compact'] .stn-title {
+  font-size: 20px;
+}
+
+.stn-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.stn-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  background: var(--stn-surface-2);
+  color: var(--stn-text);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.stn-btn--primary {
+  background: var(--stn-accent);
+  color: var(--stn-accent-ink);
+}
+
+.stn-win[data-layout='compact'] .stn-btn {
+  height: 26px;
+  font-size: 12px;
+}
+
+/* One grid for every row; the list stops inside the visible crop so the
+   time column is never cut by the stage edge */
+.stn-rows {
+  display: flex;
+  flex-direction: column;
+  max-width: 760px;
+}
+
+.stn-win[data-layout='compact'] .stn-rows {
+  max-width: 294px;
+}
+
+.stn-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 28px 40px;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 10px 0 6px;
+  border-bottom: 1px solid var(--stn-line);
+  border-radius: 10px;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.stn-win[data-layout='compact'] .stn-row {
+  grid-template-columns: 36px minmax(0, 1fr) 24px 34px;
+  gap: 10px;
+  height: 48px;
+  padding: 0 4px;
+}
+
+.stn-row[data-hover] {
+  background: var(--stn-hover);
+  border-bottom-color: transparent;
+}
+
+.stn-row__art {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.stn-win[data-layout='compact'] .stn-row__art {
+  width: 36px;
+  height: 36px;
+}
+
+.stn-row__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.stn-glyph {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.stn-glyph[data-on] {
+  opacity: 1;
+}
+
+/* The play glyph sits a touch toward its point */
+.stn-glyph:not(.stn-glyph--pause) {
+  translate: 1px 0;
+}
+
+.stn-row[data-hover] .stn-row__play,
+.stn-row[data-current] .stn-row__play {
+  opacity: 1;
+}
+
+.stn-row__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stn-row__text--bars {
+  gap: 10px;
+}
+
+.stn-row__title {
+  color: var(--stn-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  transition: color 200ms ease;
+}
+
+.stn-row[data-current] .stn-row__title {
+  color: var(--stn-accent-text);
+}
+
+.stn-row__artist {
+  color: var(--stn-text-2);
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.stn-row__time {
+  justify-self: end;
+  color: var(--stn-text-2);
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The heart shows on the hovered row and stays once liked, as in the app */
+.stn-like {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  color: var(--stn-text-2);
+  opacity: 0;
+  transition: opacity 150ms ease, color 200ms ease, background-color 150ms ease;
+}
+
+.stn-like svg {
+  transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.stn-row[data-hover] .stn-like,
+.stn-like[data-on],
+.stn-like--player {
+  opacity: 1;
+}
+
+.stn-like[data-hover] {
+  background: var(--stn-hover);
+  color: var(--stn-text);
+}
+
+.stn-like[data-on] {
+  color: var(--stn-like);
+}
+
+.stn-like[data-on] svg {
+  transform: scale(1.08);
+}
+
+.stn-rest {
+  position: absolute;
+  top: 36px;
+  left: 560px;
+  width: 40px;
+  height: 40px;
+}
+
+.stn-win[data-layout='compact'] .stn-rest {
+  top: 10px;
+  left: 250px;
+}
+
+/* ---- Album sleeves: muted, each with a little light in it ---- */
+
+.stn-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+.stn-art--1 { background: radial-gradient(circle at 30% 30%, #8a7a6c, #3a322c 70%); }
+.stn-art--2 { background: linear-gradient(170deg, #5f7f91 0%, #2b3d48 60%, #1b252c 100%); }
+.stn-art--3 { background: radial-gradient(circle at 70% 75%, #c9a46a, #5a4c36 45%, #2a241c 80%); }
+.stn-art--4 { background: radial-gradient(circle at 50% 115%, #e3a0b8 0%, #8e5a7c 30%, #33243f 70%); }
+.stn-art--5 { background: linear-gradient(200deg, #6f8a6f, #2c382d 65%); }
+
+/* ---- Player bar ---- */
+
+.stn-player {
+  position: relative;
+  display: grid;
+  flex: none;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 16px;
+  height: 72px;
+  padding: 0 16px;
+  border-top: 1px solid var(--stn-line);
+  background: var(--stn-surface);
+  color: var(--stn-text-2);
+}
+
+.stn-win[data-layout='compact'] .stn-player {
+  grid-template-columns: minmax(0, 1fr);
+  height: 64px;
+}
+
+.stn-progress {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.stn-progress__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--stn-accent);
+  transform-origin: left;
+  transition: transform 1000ms linear;
+}
+
+.stn-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stn-playbtn {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background: var(--stn-text);
+  color: var(--stn-bg);
+}
+
+.stn-time {
+  display: inline-flex;
+  gap: 4px;
+  margin-left: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.stn-now {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.stn-win[data-layout='compact'] .stn-now {
+  justify-content: flex-start;
+  max-width: 294px;
+}
+
+.stn-now__art {
+  display: grid;
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+
+.stn-now__art > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+
+.stn-now__art > .is-on {
+  opacity: 1;
+}
+
+.stn-now__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  /* Holds the longer title, so the heart after it never shifts */
+  width: 96px;
+}
+
+.stn-win[data-layout='compact'] .stn-now__text {
+  flex: 1;
+}
+
+.stn-now__title {
+  color: var(--stn-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.stn-now__artist {
+  font-size: 12.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* Extras start at their column's left: the volume track is what the stage
+   edge cuts, never an icon */
+.stn-extras {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 8px;
+}
+
+.stn-volume {
+  width: 140px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.stn-volume span {
+  display: block;
+  width: 64%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--stn-text);
+}
+
