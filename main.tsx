@@ -33,9 +33,10 @@ if (demoEl) {
 
 // ---------- Release ----------
 
-// The repository comes from the GitHub Pages address (<owner>.github.io/<repo>/).
-// For a custom domain, set it here, e.g. 'owner/sintonia'.
-const REPO_OVERRIDE = ''
+// The public repository whose GitHub releases hold the installers. The app's
+// source lives in a private repository, so the installers are published here.
+const REPO = 'Oppadayo/sintonia-site'
+const RELEASES_URL = `https://github.com/${REPO}/releases`
 
 type Asset = { name: string; size: number; browser_download_url: string }
 type Release = { tag_name: string; published_at: string; html_url: string; assets: Asset[] }
@@ -47,14 +48,6 @@ const PLATFORMS: { id: OsId; name: string; match: (n: string) => boolean; order:
   { id: 'linux', name: 'Linux', match: (n) => /\.(AppImage|deb|rpm)$/i.test(n), order: [/\.AppImage$/i, /\.deb$/i, /\.rpm$/i] },
 ]
 
-function repoFromLocation(): string | null {
-  if (REPO_OVERRIDE) return REPO_OVERRIDE
-  const host = location.hostname
-  if (!host.endsWith('.github.io')) return null
-  const owner = host.replace('.github.io', '')
-  const first = location.pathname.split('/').filter(Boolean)[0]
-  return `${owner}/${first || host}`
-}
 
 function detectOS(): OsId | null {
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } }
@@ -137,28 +130,15 @@ function render(release: Release) {
 }
 
 async function load() {
-  const repo = repoFromLocation()
   btn.setAttribute('aria-disabled', 'true')
   label.textContent = 'Procurando a versão mais recente'
   meta.textContent = ''
   renderMessage('Carregando a lista de instaladores.')
 
-  if (!repo) {
-    setButton('Ver instaladores', '#instaladores')
-    $('other-link').hidden = true
-    renderMessage('Esta página encontra os instaladores quando está publicada no GitHub Pages do repositório. Aqui ela está rodando fora dele.')
-    return
-  }
-
-  const repoUrl = `https://github.com/${repo}`
-  for (const id of ['repo-link', 'releases-link']) $(id).hidden = false
-  $<HTMLAnchorElement>('repo-link').href = repoUrl
-  $<HTMLAnchorElement>('releases-link').href = `${repoUrl}/releases`
-
   try {
-    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
     if (res.status === 404) {
-      setButton('Acompanhar no GitHub', `${repoUrl}/releases`)
+      setButton('Acompanhar no GitHub', RELEASES_URL)
       $('other-link').hidden = true
       meta.textContent = 'Ainda não há uma versão publicada.'
       renderMessage('Nenhuma versão foi publicada ainda. Quando sair a primeira, os instaladores aparecem aqui.')
@@ -167,7 +147,7 @@ async function load() {
     if (!res.ok) throw new Error(String(res.status))
     render(await res.json())
   } catch {
-    setButton('Abrir as versões no GitHub', `${repoUrl}/releases`)
+    setButton('Abrir as versões no GitHub', RELEASES_URL)
     $('other-link').hidden = true
     meta.textContent = 'Não foi possível consultar o GitHub agora.'
     renderMessage('Não foi possível carregar a lista. Os instaladores também ficam na página de versões do GitHub.', retryButton())
